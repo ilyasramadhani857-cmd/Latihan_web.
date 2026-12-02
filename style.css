@@ -1,1 +1,213 @@
+/* ===== Warna & font ===== */
+:root {
+  --cobalt: #2b3fe0;
+  --paper: #f2f4f8;
+  --navy: #101a3a;
+  --mint: #7ce3b5;
+  --slate: #5b6478;
+  --line: #d5dae6;
 
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Figtree", "Segoe UI", system-ui, sans-serif;
+}
+
+/* ===== Dasar ===== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--navy);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--mint);
+  outline-offset: 3px;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  line-height: 1.1;
+  margin: 0;
+}
+
+/* ===== Hero ===== */
+.hero {
+  background: var(--cobalt);
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem clamp(1.25rem, 6vw, 5rem) 3.5rem;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  font-weight: 500;
+}
+
+.nav a {
+  text-decoration: none;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+.nav a:hover { border-bottom-color: var(--mint); }
+
+.hero-body {
+  margin-top: auto;
+  padding-top: 4rem;
+}
+
+.hero-role {
+  margin: 0 0 1rem;
+  color: var(--mint);
+  font-weight: 600;
+}
+
+.hero-name {
+  font-size: clamp(3.5rem, 15vw, 11rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  animation: masuk 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hero-lead {
+  max-width: 30ch;
+  margin: 1.5rem 0 2rem;
+  font-size: 1.35rem;
+  line-height: 1.4;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--mint);
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  transition: background 0.2s;
+}
+
+.btn:hover { background: #fff; }
+
+@keyframes masuk {
+  from { opacity: 0; transform: translateY(1.5rem); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ===== Section umum ===== */
+.section {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 5rem clamp(1.25rem, 6vw, 5rem) 0;
+}
+
+.section h2 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  margin-bottom: 1.5rem;
+}
+
+.prose { max-width: 65ch; }
+.prose p { margin: 0 0 1rem; }
+
+/* ===== Keahlian ===== */
+.skills {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.skills li {
+  border: 2px solid var(--navy);
+  border-radius: 999px;
+  padding: 0.35rem 1.1rem;
+  font-weight: 500;
+}
+
+/* ===== Proyek ===== */
+.projects {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 2px solid var(--navy);
+}
+
+.projects li {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.4rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.projects h3 { font-size: 1.4rem; }
+.projects p { margin: 0; color: var(--slate); max-width: 55ch; }
+
+.projects a {
+  justify-self: start;
+  font-weight: 600;
+  color: var(--cobalt);
+  text-underline-offset: 4px;
+}
+
+.projects a:hover { color: var(--navy); }
+
+/* ===== Kontak ===== */
+.contact p { max-width: 50ch; margin: 0 0 1.25rem; }
+
+.links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.links a {
+  font-weight: 600;
+  color: var(--cobalt);
+  text-underline-offset: 4px;
+}
+
+.links a:hover { color: var(--navy); }
+
+/* ===== Footer ===== */
+.footer {
+  margin-top: 5rem;
+  padding: 1.5rem clamp(1.25rem, 6vw, 5rem);
+  border-top: 1px solid var(--line);
+  color: var(--slate);
+  font-size: 0.95rem;
+}
+
+.footer p { margin: 0; }
+
+/* ===== Layar lebar ===== */
+@media (min-width: 700px) {
+  .projects li {
+    grid-template-columns: 14rem 1fr auto;
+    align-items: baseline;
+    gap: 1.5rem;
+  }
+  .projects a { justify-self: end; }
+}
+
+/* ===== Hormati preferensi kurangi gerakan ===== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-name { animation: none; }
+}
